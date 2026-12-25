@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: Bodoni;
-  src: url('/yabbok-bodoni.woff2') format('woff2');
+  src: url('./assets/yabbok-bodoni.woff2') format('woff2');
   font-display: swap;
   font-style: normal;
   font-weight: 400 700;
