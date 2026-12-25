@@ -79,6 +79,29 @@ function WoodenPlatform() {
   )
 }
 
+function OilBenefitIcon({ kind }: { kind: 'herbal' | 'moisture' | 'strength' }) {
+  return (
+    <svg aria-hidden="true" className="size-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5">
+      {kind === 'herbal' ? (
+        <>
+          <path d="M25.5 6.5C17.5 7 11.5 12 12.5 19.5c7.5 1.5 13-4.5 13-13Z" />
+          <path d="M12.5 19.5c-2-4-5-5.5-8-6.5 0 6 3.5 9.5 9 9.5M12.5 19.5 9 27" />
+        </>
+      ) : kind === 'moisture' ? (
+        <>
+          <path d="M16 5S8.5 14 8.5 19a7.5 7.5 0 0 0 15 0C23.5 14 16 5 16 5Z" />
+          <path d="M12.5 20.5c.5 2 2 3.5 4 4" />
+        </>
+      ) : (
+        <>
+          <path d="M16 4.5 25 8v6.5c0 6-3.5 10-9 13-5.5-3-9-7-9-13V8l9-3.5Z" />
+          <path d="m11.5 16.5 3 3 6-6.5" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 type EntranceState = 'static' | 'ready' | 'playing'
 
 function Product({ kind, hero, entranceState, stagger }: { kind: keyof typeof productNames; hero: boolean; entranceState: EntranceState; stagger: boolean }) {
@@ -190,10 +213,32 @@ function Scene({ scene, nextId }: { scene: (typeof scenes)[number]; nextId: stri
           <>
             <p className={`${label} mt-[17px] text-[var(--accent)]`}>{scene.size}</p>
             <div id={oil ? 'oil-benefits' : 'shea-benefits'} className="mt-4 scroll-mt-[22px] border-t border-[#f5d6bb38] pt-3.5">
-              <p className={`${label} text-[var(--accent)]`}>Benefits</p>
-              <ul className="mt-2 list-disc space-y-[3px] pl-[1.15em] text-sm text-[#e1cec6] marker:text-[var(--accent)]">
-                {scene.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
-              </ul>
+              {oil ? (
+                <div className="mt-1 grid gap-2.5">
+                  {[
+                    { kind: 'herbal' as const, title: 'Natural herbal care', text: 'Nourishes the scalp with botanical oils.' },
+                    { kind: 'moisture' as const, title: 'Hydration & moisture', text: 'Soothes dryness and helps reduce flakes.' },
+                    { kind: 'strength' as const, title: 'Strength, shine & protection', text: 'Supports stronger strands and healthier edges.' },
+                  ].map(benefit => (
+                    <div key={benefit.title} className="flex items-center gap-3.5">
+                      <span className="grid size-[58px] shrink-0 place-items-center rounded-full bg-[#bde4f7] text-[#244351]">
+                        <OilBenefitIcon kind={benefit.kind} />
+                      </span>
+                      <span>
+                        <strong className="block text-[15px] leading-tight text-white">{benefit.title}</strong>
+                        <span className="mt-1 block text-sm leading-snug text-[#d4e7ed]">{benefit.text}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <p className={`${label} text-[var(--accent)]`}>Benefits</p>
+                  <ul className="mt-2 list-disc space-y-[3px] pl-[1.15em] text-sm text-[#e1cec6] marker:text-[var(--accent)]">
+                    {scene.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
+                  </ul>
+                </>
+              )}
             </div>
           </>
         )}
