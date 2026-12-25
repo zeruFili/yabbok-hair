@@ -1,0 +1,10 @@
+{
+  "description": "An interactive product experience featuring oil and cream animations that rotate smoothly as they fall, presented without a wood-textured background.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

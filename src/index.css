@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Bodoni;
+  src: url('/yabbok-bodoni.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 700;
+}
+
+@theme {
+  --font-display: Bodoni, "Bodoni MT", Georgia, serif;
+}
+
+@keyframes product-fall {
+  from { opacity: 0; transform: translateY(-24svh); }
+  16% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-rise {
+  0% {
+    transform: translate3d(var(--drift), calc(var(--oil-height) + 56px), 0) rotate(var(--lean));
+    animation-timing-function: cubic-bezier(.18, .67, .32, 1);
+  }
+  54% {
+    transform: translate3d(0, -13px, 0) rotate(calc(var(--lean) * -.42));
+    animation-timing-function: cubic-bezier(.45, 0, .75, .65);
+  }
+  71%, 89%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  79% {
+    transform: translate3d(0, -5px, 0) rotate(calc(var(--lean) * .2));
+    animation-timing-function: ease-in;
+  }
+  94% { transform: translate3d(0, -1px, 0) rotate(0deg); }
+}
+
+@keyframes hero-copy {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #160f11;
+    color: #fff2e9;
+    font: 16px/1.55 Arial, sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
